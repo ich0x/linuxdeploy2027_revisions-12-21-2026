@@ -14,6 +14,7 @@ jobs:
           problem-matcher: true
       - uses: android-actions/setup-android@v4
         with:
+          cmdline-tools-version: '12266719'
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0 ndk;28.2.13676358 cmake;3.22.1'
           log-accepted-android-sdk-licenses: false
       - run: ./gradlew --no-daemon :linuxoid:testDebugUnitTest :linuxoid:assembleDebug :linuxoid:assembleRelease :linuxoid:lintDebug
