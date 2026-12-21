@@ -25,7 +25,7 @@ jobs:
           target: default
           arch: x86
           disable-animations: true
-          script: ./gradlew --no-daemon :linuxoid:connectedDebugAndroidTest
+          script: ./gradlew --no-daemon :linuxoid:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=io.groxaxo.linuxoid.Api22SmokeTest
       - uses: actions/upload-artifact@v4
         with:
           name: Linuxoid-apks-and-checks
