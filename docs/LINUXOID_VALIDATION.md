@@ -9,7 +9,7 @@ separate from [the legacy application's validation](VALIDATION.md).
   NDK 28.2.13676358 and CMake 3.22.1.
 - Debug, release and test APK builds: pass. Eight JVM tests: pass. Android lint:
   pass, with nonblocking English-string/deprecation/tooling warnings.
-- App: `io.groxaxo.linuxoid`, version 0.1.0 / code 1, min SDK 26, target SDK 35.
+- App: `io.groxaxo.linuxoid`, version 0.1.0 / code 1, min SDK 22, target SDK 35.
 - PTY libraries build for ARM64, ARMv7, x86 and x86_64. GPL/MIT texts and
   third-party notices are included in the APK.
 - Signed release APK installs fresh and updates with the same dedicated Linuxoid

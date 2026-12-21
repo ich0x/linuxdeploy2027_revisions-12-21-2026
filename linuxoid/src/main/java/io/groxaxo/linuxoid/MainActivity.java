@@ -374,7 +374,8 @@ public final class MainActivity extends Activity {
             .putExtra("action", action);
     if (password != null) i.putExtra("password", password);
     if (dns != null) i.putExtra("dns", dns);
-    startForegroundService(i);
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i);
+    else startService(i);
   }
 
   private void createDialog() {
