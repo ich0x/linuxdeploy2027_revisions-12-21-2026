@@ -16,6 +16,14 @@ jobs:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0 ndk;28.2.13676358 cmake;3.22.1'
           log-accepted-android-sdk-licenses: false
       - run: ./gradlew --no-daemon :linuxoid:testDebugUnitTest :linuxoid:assembleDebug :linuxoid:assembleRelease :linuxoid:lintDebug
+      - name: Test Android 5.1.1 install and launch
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 22
+          target: default
+          arch: x86
+          disable-animations: true
+          script: ./gradlew --no-daemon :linuxoid:connectedDebugAndroidTest
       - uses: actions/upload-artifact@v4
         with:
           name: Linuxoid-apks-and-checks
