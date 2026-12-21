@@ -17,6 +17,9 @@ android {
     compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
     sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/toolAssets')
 }
+tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+    options.compilerArgs += ['-Xlint:deprecation']
+}
 tasks.register('bundleLinuxoidTools', Copy) {
     ['armhf', 'arm64', 'i386', 'amd64'].each { arch ->
         from("vendor/busybox/$arch") { include 'busybox'; into "tools/$arch" }
