@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/groxaxo/linuxdeploy2027/actions/workflows/linuxoid.yml"><img alt="Linuxoid build" src="https://github.com/groxaxo/linuxdeploy2027/actions/workflows/linuxoid.yml/badge.svg"></a>
-  <img alt="Android 8 or newer" src="https://img.shields.io/badge/Android-8.0%2B-214d38?style=flat-square">
+  <img alt="Android 5.1.1 or newer" src="https://img.shields.io/badge/Android-5.1.1%2B-214d38?style=flat-square">
   <img alt="Root required" src="https://img.shields.io/badge/Root-required-214d38?style=flat-square">
   <a href="LICENSE"><img alt="Application license GPLv3" src="https://img.shields.io/badge/App-GPLv3-214d38?style=flat-square"></a>
 </p>
