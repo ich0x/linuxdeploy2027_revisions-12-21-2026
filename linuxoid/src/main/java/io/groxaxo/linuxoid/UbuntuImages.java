@@ -64,7 +64,7 @@ public final class UbuntuImages {
     Set<String> all = new HashSet<>();
     while (m.find()) all.add(m.group(1));
     List<String> out = new ArrayList<>(all);
-    out.sort((a, b) -> compareVersion(b, a));
+    Collections.sort(out, (a, b) -> compareVersion(b, a));
     return out;
   }
 

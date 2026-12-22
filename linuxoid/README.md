@@ -1,7 +1,8 @@
 # Linuxoid application
 
 A new native Android application for Ubuntu Base chroots on rooted phones.
-Android 8.0+ is required. Compile/target SDK 35; application ID
+Android 5.1.1+ (API 22) is required; Android 6.0+ is also supported.
+Compile/target SDK 35; application ID
 `io.groxaxo.linuxoid`. It installs alongside the legacy Linux Deploy app.
 
 | Starting point | Contents |

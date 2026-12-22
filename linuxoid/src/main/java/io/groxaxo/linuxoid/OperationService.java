@@ -24,15 +24,22 @@ public final class OperationService extends Service {
     String id = intent.getStringExtra("profile"), action = intent.getStringExtra("action");
     String password = intent.getStringExtra("password"), dns = intent.getStringExtra("dns");
     intent.removeExtra("password");
-    NotificationManager nm = getSystemService(NotificationManager.class);
-    nm.createNotificationChannel(
-        new NotificationChannel(
-            "operations", "Workspace operations", NotificationManager.IMPORTANCE_LOW));
+    NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+      nm.createNotificationChannel(
+          new NotificationChannel(
+              "operations", "Workspace operations", NotificationManager.IMPORTANCE_LOW));
+    int pendingIntentFlags =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0;
     PendingIntent open =
         PendingIntent.getActivity(
-            this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
+            this, 0, new Intent(this, MainActivity.class), pendingIntentFlags);
+    Notification.Builder builder =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+            ? new Notification.Builder(this, "operations")
+            : new Notification.Builder(this);
     Notification n =
-        new Notification.Builder(this, "operations")
+        builder
             .setSmallIcon(io.groxaxo.linuxoid.R.drawable.ic_linuxoid)
             .setContentTitle("Linuxoid")
             .setContentText("Working on your Ubuntu workspace")
@@ -66,7 +73,9 @@ public final class OperationService extends Service {
                 app.busy = false;
                 app.save();
                 if (wakeLock.isHeld()) wakeLock.release();
-                stopForeground(STOP_FOREGROUND_REMOVE);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
+                  stopForeground(STOP_FOREGROUND_REMOVE);
+                else stopForeground(true);
                 stopSelf();
               }
             },

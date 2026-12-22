@@ -5,7 +5,7 @@ android {
     ndkVersion '28.2.13676358'
     defaultConfig {
         applicationId 'io.groxaxo.linuxoid'
-        minSdk 26
+        minSdk 22
         targetSdk 35
         versionCode 1
         versionName '0.1.0'
@@ -16,6 +16,9 @@ android {
     buildTypes { release { minifyEnabled false } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
     sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/toolAssets')
+}
+tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+    options.compilerArgs += ['-Xlint:deprecation']
 }
 tasks.register('bundleLinuxoidTools', Copy) {
     ['armhf', 'arm64', 'i386', 'amd64'].each { arch ->
